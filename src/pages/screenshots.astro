@@ -1,29 +1,71 @@
 ---
 import Base from '../layouts/Base.astro';
 const base = import.meta.env.BASE_URL;
+const shots = [
+  {
+    src: 'assets/screenshots/applications.png',
+    alt: 'Applications page with running status, runtime, domains, memory use and last deployment',
+    width: 1198,
+    height: 775,
+    caption: 'Applications — every managed application, its runtime state, domains and last deployment in one table.',
+  },
+  {
+    src: 'assets/screenshots/application-detail.png',
+    alt: 'Commerce API application detail page with runtime status, health, webhook, domains and resource limits',
+    width: 1198,
+    height: 775,
+    caption: 'Application detail — live runtime status, repository, webhook, domains, health and configured cgroup limits.',
+  },
+  {
+    src: 'assets/screenshots/deployments.png',
+    alt: 'Deployments history table with state, trigger, commit, start time and duration',
+    width: 1198,
+    height: 775,
+    caption: 'Deployments — full history with state, trigger, commit and duration, including failed attempts.',
+  },
+  {
+    src: 'assets/screenshots/deployment-log.png',
+    alt: 'Deployment detail page with metadata and the complete deployment log',
+    width: 1198,
+    height: 777,
+    caption: 'Deployment log — immutable release metadata next to the complete build, start and health-check log.',
+  },
+  {
+    src: 'assets/screenshots/domains.png',
+    alt: 'Domains page listing routes with application, backend port and TLS state',
+    width: 1198,
+    height: 775,
+    caption: 'Domains — reverse proxy routes managed through Caddy, with backend ports and TLS state.',
+  },
+  {
+    src: 'assets/screenshots/guide.png',
+    alt: 'Built-in guide page with step-by-step deployment walkthrough and commands',
+    width: 1198,
+    height: 776,
+    caption: 'Guide — built-in walkthrough from installation and first deployment to domains, webhooks and backups.',
+  },
+];
 ---
-<Base title="Screenshots" description="Views of the Lithium dashboard.">
+<Base title="Screenshots" description="Screenshots of the Lithium dashboard: applications, deployments, logs, domains and guide.">
   <div class="wrap" style="padding:64px 0 76px">
     <span class="eyebrow">Screenshots</span>
     <h1>The control panel</h1>
-    <p class="lead">The Lithium dashboard is server-rendered, dark and light themed, and works without external assets. Screenshots below are captured from a running instance.</p>
+    <p class="lead">The Lithium dashboard is server-rendered, light and dark themed, and works without external assets.</p>
     <div class="notice" style="margin-top:26px">
-      Dashboard screenshots are added from a live Lithium instance. Run <code>lithium install</code> and open the dashboard to see the current interface, or browse the <a href={base + 'docs/getting-started/'}>getting started guide</a>.
+      All screenshots show a demo instance populated with example data (hostname <code>lithium-demo</code>, <code>example.com</code> domains and sample applications). They contain no real server, repository, account or network details.
     </div>
     <div class="shots" style="margin-top:26px">
-      <figure>
-        <img src={base + 'assets/logo.png'} alt="Lithium brand artwork on a graphite surface" width="1200" height="630" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)" />
-        <figcaption>Brand artwork: graphite surfaces and silver highlights.</figcaption>
-      </figure>
-      <figure>
-        <img src={base + 'assets/emblem.png'} alt="Lithium emblem" width="512" height="512" loading="lazy" style="width:100%;max-width:340px;height:auto;display:block;margin:24px auto" />
-        <figcaption>The layered Lithium emblem used in the sidebar, login and favicon.</figcaption>
-      </figure>
+      {shots.map((shot) => (
+        <figure>
+          <img src={base + shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" />
+          <figcaption>{shot.caption}</figcaption>
+        </figure>
+      ))}
     </div>
-    <h2>Pages in the dashboard</h2>
+    <h2 style="margin-top:44px">Pages in the dashboard</h2>
     <ul style="color:var(--text-2)">
       <li><strong>Setup and login</strong> — create the administrator, then sign in.</li>
-      <li><strong>Overview</strong> — host name, CPU cores and load, memory, filesystem free space, running and failed applications, helper and Caddy status, recent deployments.</li>
+      <li><strong>Overview</strong> — host capacity, running and failed applications, helper and Caddy status, recent deployments.</li>
       <li><strong>Applications</strong> — list, create, edit, tabs for environment, domains, storage, resources and settings.</li>
       <li><strong>Deployments</strong> — history, state, commit, duration and live logs.</li>
       <li><strong>Servers</strong> — host capabilities and runtime providers.</li>

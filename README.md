@@ -27,7 +27,7 @@ npm test         # verify dist/: pages exist, links resolve, base path is /lithi
 - `src/pages/docs/quickstart.mdx` — example MDX content page.
 - `src/layouts/` — base layout (navigation, theme, copy buttons, SEO) and docs layout.
 - `src/styles/global.css` — graphite and silver design system.
-- `public/assets/` — Lithium emblem and logo.
+- `public/assets/screenshots/` — sanitized dashboard screenshots used on the landing page and screenshots gallery (demo data only).
 - `scripts/verify-dist.mjs` — build output checks.
 
 ## Content

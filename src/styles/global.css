@@ -170,13 +170,13 @@ pre:hover .copy, pre:focus-within .copy, .copy:focus-visible { opacity: 1; }
 .hero h1 { margin-bottom: 0.42em; max-width: 14em; }
 .hero .lead { max-width: 52ch; }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
-.brand-panel { position: relative; border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; background: #0b0c0f; box-shadow: 0 34px 70px -46px rgba(0, 0, 0, 0.95); }
-.brand-panel img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
-.brand-panel::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); pointer-events: none; }
+.hero-shot { position: relative; border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; background: #0b0c0f; box-shadow: 0 34px 70px -46px rgba(0, 0, 0, 0.95); }
+.hero-shot img { display: block; width: 100%; height: auto; }
+.hero-shot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); pointer-events: none; }
 @media (max-width: 899px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .hero h1 { max-width: none; }
-  .brand-panel { order: 2; }
+  .hero-shot { order: 2; }
 }
 
 /* Cards and grids */
