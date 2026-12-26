@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
+const features = [
+  { title: 'Rust-native control plane', text: 'One small daemon and a privileged helper. No Node.js, Python or JVM needed to run Lithium itself.' },
+  { title: 'Five build strategies', text: 'Native systemd services, static sites served by Caddy, Railpack, Dockerfile and Docker Compose.' },
+  { title: 'Isolated by default', text: 'Each native application runs as its own unprivileged Linux user with systemd hardening and cgroup limits.' },
+  { title: 'Verified deployments', text: 'Immutable releases, health checks that decide success, and automatic rollback to the previous working release.' },
+  { title: 'Two databases', text: 'SQLite by default, PostgreSQL when you want it. Move between them with one verified command.' },
+  { title: 'Secure by design', text: 'Argon2id passwords, CSRF protection, HMAC-verified webhooks, masked secrets and redacted credentials.' },
+];
+---
+<Base title="Self-hosted application platform" description="Lithium is a lightweight, Rust-native platform for deploying and managing applications on your own Linux server.">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Self-hosted · Rust-native · Lightweight</span>
+        <h1>Deploy applications on your own Linux server.</h1>
+        <p class="lead">Lithium manages the full path from Git repository to running application: build, isolated runtime, health checks, domains and rollback. It stays small and predictable.</p>
+        <div class="actions">
+          <a class="btn primary" href={base + 'docs/getting-started/'}>Get started</a>
+          <a class="btn" href="https://github.com/Mhyar-nsi/lithium" rel="noopener">View on GitHub</a>
+        </div>
+      </div>
+      <div class="brand-panel">
+        <img src={base + 'assets/logo.png'} alt="Lithium brand artwork" width="1200" height="630" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Capabilities</span>
+      <h2>Small platform, complete workflow</h2>
+      <div class="grid" style="margin-top:26px">
+        {features.map((f) => (
+          <div class="card">
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Architecture</span>
+      <h2>A narrow privileged surface</h2>
+      <p style="max-width:70ch">The dashboard and API run in an unprivileged daemon. Root operations go through a helper on a Unix socket that checks the caller's UID and accepts only fixed operations. Each application gets its own user, its own release directory and systemd resource limits.</p>
+      <div class="grid" style="margin-top:24px">
+        <div class="card"><h3>lithiumd</h3><p>Unprivileged control plane: dashboard, API, webhooks, build execution and deployment queue.</p></div>
+        <div class="card"><h3>lithium-privd</h3><p>Root helper on a Unix socket: application users, systemd units, environment files and Caddy config reload.</p></div>
+        <div class="card"><h3>Applications</h3><p>Native systemd services, static sites or rootless containers, each isolated from the others.</p></div>
+      </div>
+      <p style="margin-top:22px"><a href={base + 'architecture/'}>Read the architecture overview →</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Install</span>
+      <h2>Up and running in minutes</h2>
+      <p>Requires Linux with systemd and Rust 1.89 or newer.</p>
+      <pre><code>cargo build --workspace --release --locked
+sudo ./target/release/lithium install
+lithium doctor</code></pre>
+      <div class="actions">
+        <a class="btn primary" href={base + 'docs/installation/'}>Installation guide</a>
+        <a class="btn" href={base + 'docs/cli/'}>CLI reference</a>
+      </div>
+    </div>
+  </section>
+</Base>

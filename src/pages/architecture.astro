@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Architecture" description="How Lithium is structured: daemon, privileged helper, runtime and database.">
+  <div class="wrap" style="padding:64px 0 76px">
+    <span class="eyebrow">Architecture</span>
+    <h1>Two processes, one trust boundary</h1>
+    <p class="lead">Lithium separates the unprivileged control plane from the small set of operations that need root.</p>
+    <div class="grid two" style="margin-top:34px">
+      <div class="card">
+        <h3>lithiumd (unprivileged)</h3>
+        <p>Axum HTTP server and dashboard, webhook receiver, build and deployment engine, scheduler and database access. Runs as the <code>lithium</code> user.</p>
+      </div>
+      <div class="card">
+        <h3>lithium-privd (root)</h3>
+        <p>Unix socket server. Checks the peer UID, enforces the protocol version and frame limit, and performs only fixed operations: prepare or remove app users, install or remove units, reload systemd, unit actions and status, write app env files, write Caddy config.</p>
+      </div>
+      <div class="card">
+        <h3>Runtime</h3>
+        <p>Native apps run as <code>lithium-&lt;id&gt;</code> with systemd sandboxing and cgroup limits. Container strategies use rootless Podman or Docker. Static sites are served by Caddy.</p>
+      </div>
+      <div class="card">
+        <h3>Storage</h3>
+        <p>SQLite by default, PostgreSQL optionally, behind one database layer with equal schema versions and verified migration. Backups are consistent copies or checksummed snapshots.</p>
+      </div>
+    </div>
+    <h2>Request path</h2>
+    <pre><code>Browser / CLI / Git webhook
+        │  HTTP or bearer token
+        ▼
+lithiumd  ──►  SQLite or PostgreSQL
+        │  Unix socket (peer UID checked)
+        ▼
+lithium-privd  ──►  systemd, users, files, Caddy reload</code></pre>
+    <h2>Failure model</h2>
+    <ul style="color:var(--text-2)">
+      <li>A deployment is queued and runs one at a time per application.</li>
+      <li>A new release is only activated after its build succeeds and its health check passes.</li>
+      <li>Failed deployments keep their logs and error stage; the previous release is restored.</li>
+      <li>Records live in the database, so state survives a daemon restart.</li>
+    </ul>
+    <p style="margin-top:22px"><a href={base + 'docs/security/'}>Security model →</a></p>
+  </div>
+</Base>

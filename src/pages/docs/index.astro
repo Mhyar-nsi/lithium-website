@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { docs } from '../../data/docs';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Documentation" description="Lithium documentation: installation, configuration, deployment, security and troubleshooting.">
+  <div class="wrap" style="padding:56px 0 72px">
+    <span class="eyebrow">Documentation</span>
+    <h1 style="font-size:clamp(28px,3.4vw,40px)">Everything needed to run Lithium</h1>
+    <p class="lead" style="margin-bottom:26px">Guides for installing, configuring and operating Lithium on your own Linux server.</p>
+    <label for="doc-search" class="eyebrow" style="margin-bottom:6px">Search topics</label>
+    <input id="doc-search" class="search" type="search" placeholder="Search docs, for example: backup, webhook, rollback" />
+    <div class="grid" id="doc-list">
+      {docs.map((doc) => (
+        <a class="card doc-item" href={`${base}docs/${doc.slug}/`} style="text-decoration:none">
+          <h3>{doc.title}</h3>
+          <p>{doc.summary}</p>
+        </a>
+      ))}
+    </div>
+    <p id="doc-empty" hidden style="margin-top:20px">No topics match your search.</p>
+    <div class="notice" style="margin-top:36px">
+      The full technical reference also lives in the repository under <code>docs/</code>. Read the
+      <a href={`${base}docs/quickstart/`}>quickstart</a> for a short walkthrough with commands.
+    </div>
+  </div>
+  <script>
+    const input = document.getElementById('doc-search') as HTMLInputElement | null;
+    const items = Array.from(document.querySelectorAll<HTMLElement>('.doc-item'));
+    const empty = document.getElementById('doc-empty');
+    input?.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      let visible = 0;
+      for (const item of items) {
+        const match = !q || (item.textContent ?? '').toLowerCase().includes(q);
+        item.hidden = !match;
+        if (match) visible++;
+      }
+      if (empty) empty.hidden = visible > 0;
+    });
+  </script>
+</Base>

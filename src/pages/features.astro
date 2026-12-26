@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
+const groups = [
+  {
+    title: 'Deployment',
+    items: [
+      'Native systemd, Static, Railpack, Dockerfile and Compose strategies',
+      'Immutable release directories with a current symlink',
+      'Health checks over HTTP or TCP decide success',
+      'Automatic rollback on failure and manual rollback to any successful release',
+      'Per-application deployment locking and cancellation',
+    ],
+  },
+  {
+    title: 'Build',
+    items: [
+      'Builds run as the unprivileged daemon user, never as root',
+      'Configurable concurrency, memory, CPU quota and timeout',
+      'Host resource checks before a build starts',
+      'Project detection for Node.js, Python, Go, Rust, PHP, Ruby, Java, .NET and static sites',
+      'Optional lithium.toml for explicit commands, CI steps and deploy rules',
+    ],
+  },
+  {
+    title: 'Operations',
+    items: [
+      'SSE live deployment logs with download and size cap',
+      'Domains and automatic HTTPS through Caddy',
+      'Environment variables with build or runtime scope and masked secrets',
+      'Audit log of administrative actions',
+      'Verified backups and cross-backend migration between SQLite and PostgreSQL',
+    ],
+  },
+  {
+    title: 'Security',
+    items: [
+      'Single administrator with Argon2id password hashing',
+      'Server-side sessions in HTTP-only cookies and CSRF tokens',
+      'Fixed-allowlist privileged helper with peer UID checks',
+      'Webhook verification with constant-time comparison and replay protection',
+      'Per-application users and systemd sandboxing',
+    ],
+  },
+];
+---
+<Base title="Features" description="Lithium features: deployment strategies, build isolation, security, operations and backups.">
+  <div class="wrap" style="padding:64px 0 76px">
+    <span class="eyebrow">Features</span>
+    <h1>Built for small servers that run real applications</h1>
+    <p class="lead">Every feature below exists in the current source. Planned work is not listed here.</p>
+    <div class="grid two" style="margin-top:38px">
+      {groups.map((g) => (
+        <div class="card">
+          <h3>{g.title}</h3>
+          <ul>
+            {g.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <h2>Deployment strategies</h2>
+    <table class="prose" style="width:100%;border-collapse:collapse">
+      <thead><tr><th>Strategy</th><th>Use it for</th><th>Needs</th></tr></thead>
+      <tbody>
+        <tr><td><code>native</code></td><td>Long-running processes started by systemd</td><td>systemd</td></tr>
+        <tr><td><code>static</code></td><td>Pre-built HTML, CSS and JS assets</td><td>Caddy for HTTP</td></tr>
+        <tr><td><code>railpack</code></td><td>Automatic framework detection builds</td><td>Railpack and a container runtime</td></tr>
+        <tr><td><code>dockerfile</code></td><td>Projects with a Dockerfile</td><td>Podman or Docker</td></tr>
+        <tr><td><code>compose</code></td><td>A supported Compose file</td><td>Podman or Docker</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:22px"><a href={base + 'docs/deployment-strategies/'}>Deployment strategies guide →</a></p>
+  </div>
+</Base>

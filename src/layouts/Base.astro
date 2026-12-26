@@ -1,0 +1,105 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Lithium is a lightweight, Rust-native, self-hosted platform for deploying and managing applications on your own Linux server.' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = new URL(Astro.url.pathname, import.meta.env.SITE).href;
+const nav = [
+  { href: base + 'features/', label: 'Features' },
+  { href: base + 'screenshots/', label: 'Screenshots' },
+  { href: base + 'architecture/', label: 'Architecture' },
+  { href: base + 'docs/', label: 'Docs' },
+  { href: base + 'changelog/', label: 'Changelog' },
+];
+const current = (href: string) => (path + '/' === href || path.startsWith(href) ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Lithium</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#090a0c" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={base + 'favicon.svg'} />
+    <meta property="og:title" content={`${title} · Lithium`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(base + 'assets/logo.png', import.meta.env.SITE).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('lithium-site-theme');
+          if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={base}><img src={base + 'assets/emblem.png'} alt="" width="28" height="28" /> Lithium</a>
+        <nav class="site-nav" aria-label="Main">
+          {nav.map((item) => (
+            <a href={item.href} aria-current={current(item.href)}>{item.label}</a>
+          ))}
+          <a href="https://github.com/Mhyar-nsi/lithium" rel="noopener">GitHub</a>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch theme" title="Switch theme">◐</button>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div>© {new Date().getFullYear()} Mhyar-nsi · Lithium is released under the MIT License.</div>
+        <div>
+          <a href="https://github.com/Mhyar-nsi/lithium">Source code</a> ·
+          <a href={base + 'docs/'}>Documentation</a> ·
+          <a href="https://github.com/Mhyar-nsi/lithium-website">Website source</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const root = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+      function current() {
+        const attr = root.getAttribute('data-theme');
+        if (attr === 'light' || attr === 'dark') return attr;
+        return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      toggle?.addEventListener('click', () => {
+        const next = current() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('lithium-site-theme', next); } catch {}
+      });
+      document.querySelectorAll('pre').forEach((pre) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'copy';
+        button.textContent = 'Copy';
+        button.setAttribute('aria-label', 'Copy code');
+        button.addEventListener('click', async () => {
+          const text = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
+          try {
+            await navigator.clipboard.writeText(text.trimEnd());
+            button.textContent = 'Copied';
+            setTimeout(() => { button.textContent = 'Copy'; }, 1400);
+          } catch {}
+        });
+        pre.appendChild(button);
+      });
+    </script>
+  </body>
+</html>

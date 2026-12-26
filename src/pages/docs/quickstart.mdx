@@ -1,0 +1,41 @@
+---
+layout: ../../layouts/DocLayout.astro
+title: Quickstart
+summary: Deploy your first application on a Linux host in a few minutes.
+---
+
+This walkthrough is an example of a content page written in MDX. The other
+documentation pages are generated from a shared data file.
+
+## 1. Check the host
+
+```bash
+lithium doctor
+```
+
+## 2. Install
+
+```bash
+cargo build --workspace --release --locked
+sudo ./target/release/lithium install
+```
+
+Open `http://127.0.0.1:8080` through an SSH tunnel and create the administrator.
+
+## 3. Create an application
+
+```bash
+lithium app create --name "My API" \
+  --repo https://github.com/you/api.git --branch main \
+  --strategy native --start-command "./server --port \$PORT" \
+  --port 3000 --health-path /healthz
+```
+
+## 4. Deploy and watch
+
+```bash
+lithium app deploy <app-id> --watch
+```
+
+When the health check passes, the deployment is marked successful. If it fails,
+Lithium restores the previous release and records the error on the deployment.

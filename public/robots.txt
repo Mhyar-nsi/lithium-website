@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mhyar-nsi.github.io/lithium/sitemap-index.xml

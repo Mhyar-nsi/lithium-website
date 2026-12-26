@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
+const entries = [
+  {
+    date: 'Unreleased',
+    items: [
+      'Security: rusqlite 0.41 with bundled SQLite 3.54.1 (fixes RUSTSEC-2026-0459), serde_norway replaces serde_yaml, direct cargo audit in CI.',
+      'UI: sticky page header and readable, wrapping notices on small screens.',
+      'Detection: modular project detectors for nine ecosystems plus lithium.toml and the lithium build detect/plan commands.',
+      'UI: graphite and silver redesign of the dashboard with grouped navigation and mobile layout.',
+      'PostgreSQL backend, installer database choice, verified backups and cross-backend migration.',
+    ],
+  },
+  {
+    date: '0.1.0',
+    items: [
+      'First release: native systemd, static, Railpack, Dockerfile and Compose deployments.',
+      'Immutable releases, health checks, automatic and manual rollback.',
+      'Domains through Caddy, Git webhooks with HMAC verification.',
+      'Dashboard, management API, CLI, audit log and backups.',
+    ],
+  },
+];
+---
+<Base title="Changelog" description="Notable changes in Lithium.">
+  <div class="wrap" style="padding:64px 0 76px;max-width:820px">
+    <span class="eyebrow">Changelog</span>
+    <h1>What changed</h1>
+    <p class="lead">Release notes for Lithium. The full history is in <code>CHANGELOG.md</code> in the repository.</p>
+    {entries.map((entry) => (
+      <section class="card" style="margin-top:24px">
+        <h3>{entry.date}</h3>
+        <ul style="margin:0;color:var(--text-2)">
+          {entry.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+    ))}
+    <p style="margin-top:24px"><a href="https://github.com/Mhyar-nsi/lithium/blob/main/CHANGELOG.md" rel="noopener">Full changelog on GitHub →</a> · <a href={base + 'docs/'}>Documentation →</a></p>
+  </div>
+</Base>

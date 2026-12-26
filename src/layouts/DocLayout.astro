@@ -1,0 +1,37 @@
+---
+import Base from './Base.astro';
+import { docs } from '../data/docs';
+
+interface Props {
+  title: string;
+  summary?: string;
+  slug?: string;
+}
+const { title, summary, slug } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const index = docs.findIndex((d) => d.slug === slug);
+const prev = index > 0 ? docs[index - 1] : undefined;
+const next = index >= 0 && index < docs.length - 1 ? docs[index + 1] : undefined;
+---
+<Base title={title} description={summary}>
+  <div class="wrap docs">
+    <nav aria-label="Documentation">
+      <a href={base + 'docs/'} aria-current={slug ? undefined : 'page'}>All topics</a>
+      {docs.map((doc) => (
+        <a href={`${base}docs/${doc.slug}/`} aria-current={slug === doc.slug ? 'page' : undefined}>{doc.title}</a>
+      ))}
+    </nav>
+    <article class="prose">
+      <div class="crumbs"><a href={base}>Home</a> / <a href={base + 'docs/'}>Docs</a>{slug && <> / {title}</>}</div>
+      <h1>{title}</h1>
+      {summary && <p class="lead">{summary}</p>}
+      <slot />
+      {(prev || next) && (
+        <div class="pager">
+          {prev ? <a href={`${base}docs/${prev.slug}/`}>← {prev.title}</a> : <span />}
+          {next ? <a href={`${base}docs/${next.slug}/`}>{next.title} →</a> : <span />}
+        </div>
+      )}
+    </article>
+  </div>
+</Base>
